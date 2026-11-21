@@ -20,6 +20,7 @@
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
         <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
@@ -35,5 +36,9 @@
         <AutoGen>True</AutoGen>
         <DependentUpon>lang.resx</DependentUpon>
       </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Source\AcademySecrets\" />
     </ItemGroup>
 </Project>
