@@ -12,6 +12,8 @@ public class OptionsData
     public string ItemTemplateFilePath { get; set; } = string.Empty;
     public string ApplicationFolder { get; private set; } = string.Empty;
     
+    public string AcademySecretsBackupFolder { get;private set; } = string.Empty;
+    
     public string Version { get; private set; }
 
     public OptionsData()
@@ -39,5 +41,9 @@ public class OptionsData
         var appDirectory = Path.Combine(appDataPath, "n4ght", "ST_HostTool");
         Directory.CreateDirectory(appDirectory);
         ApplicationFolder = appDirectory;
-    } 
+        
+        var backupFolder = Path.Combine(ApplicationFolder, "academy_secrets", "backups");
+        Directory.CreateDirectory(backupFolder);
+        AcademySecretsBackupFolder = backupFolder;
+    }
 }

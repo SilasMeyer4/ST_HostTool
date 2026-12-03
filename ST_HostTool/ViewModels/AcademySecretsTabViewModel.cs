@@ -92,16 +92,21 @@ public partial class AcademySecretsTabViewModel : TabItemViewModel
         {
             return;
         }
-        
-        AcademySecrets.Add(new AcademySecretViewModel(id)
+
+        var newSecret = new AcademySecretViewModel(id)
         {
-            Title = "New Secret",
-        });
+            Title = "New Secret"
+        };
+        
+        AcademySecrets.Add(newSecret);
+        
+        SelectedAcademySecret = newSecret;
     }
 
     [RelayCommand]
     private void ReloadSecrets()
     {
+        IsDataLoaded = false;
         LoadAcademySecrets();
     }
 
@@ -134,9 +139,18 @@ public partial class AcademySecretsTabViewModel : TabItemViewModel
     [RelayCommand]
     private void CreateBackup()
     {
-        var appFolder = _applicationServices.Options.ApplicationFolder;
-        var backupFolder = Path.Combine(appFolder, "academy_secrets", "backups");
-        
-        File.Copy(backupFolder, $"{backupFolder}_{DateTime.Now:yyyy-MM-yy_HH-mm-ss}.bak");
+        var secrets = _applicationServices.Options.AcademySecretFilePath;
+        var backupFolder = _applicationServices.Options.AcademySecretsBackupFolder;
+
+        if (File.Exists(secrets))
+        {
+            Directory.CreateDirectory(backupFolder);
+
+            var fileName = Path.GetFileName(secrets);
+            var backupName = $"{fileName}_{DateTime.Now:yyyy-MM-dd_HH-mm-ss}.bak";
+            var backupPath = Path.Combine(backupFolder, backupName);
+
+            File.Copy(secrets, backupPath);
+        }
     }
 }
