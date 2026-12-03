@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:localization="clr-namespace:ST_HostTool.L10n"
+             xmlns:vm="clr-namespace:ST_HostTool.ViewModels"
+             x:Class="ST_HostTool.Views.AboutTabView"
+             x:DataType="vm:AboutTabViewModel"
+             >
+    <Grid>
+        <StackPanel Spacing="20">
+            <StackPanel>
+                <TextBlock Text="{x:Static localization:lang.Label_Version}" FontSize="20"/>
+                <TextBlock Text="{Binding Version}"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="{x:Static localization:lang.Label_Repository}" FontSize="20"/>
+                <HyperlinkButton Content="{Binding RepositoryLink}" NavigateUri="{Binding RepositoryLink}"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>
