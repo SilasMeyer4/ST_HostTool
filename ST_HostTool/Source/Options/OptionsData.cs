@@ -35,7 +35,7 @@ public class OptionsData
 
     public void InitializeApplicationFolder()
     {
-        var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         var appDirectory = Path.Combine(appDataPath, "n4ght", "ST_HostTool");
         Directory.CreateDirectory(appDirectory);
         ApplicationFolder = appDirectory;
